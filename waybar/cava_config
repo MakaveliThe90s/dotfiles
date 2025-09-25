@@ -1,0 +1,11 @@
+[general]
+bars = 20
+colors = #FFFFFF
+background = #000000
+orientation = horizontal
+framerate = 30
+[output]
+method = raw
+raw_target = /dev/stdout
+data_format = ascii
+ascii_max_range = 7

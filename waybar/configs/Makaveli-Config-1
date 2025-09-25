@@ -1,0 +1,207 @@
+[{
+    "height": 20,
+    "spacing": 5, 
+
+    "modules-left": [
+        "group/Utilities",
+        "group/workspaces",
+        "mpris"
+    ],
+    "modules-center": [
+        "group/windows"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "group/cpuram",
+        "group/system"
+
+        
+    ],
+
+    "custom/openbracket": {
+        "format": "︙",
+        "tooltip": false
+    },
+    "custom/closebracket": {
+        "format": "︙",
+        "tooltip": false
+    },    
+    "custom/split": {
+        "format": "︙",
+        "tooltip": false
+    },
+
+    "group/Utilities":{
+        "orientation": "horizontal",
+        "modules":[
+            "custom/openbracket",
+            "custom/arch",
+            "custom/split",
+//            "custom/powerprofile",
+            "custom/themeswitcher",
+
+        ]
+    },
+    "custom/arch": {
+         "format": "Makaveli",
+        "tooltip": false,
+         "on-click": "kitty -e bash -i -c 'fastfetch; exec bash'"
+    },
+//    "custom/powerprofile": {
+//        "exec": "~/.config/waybar/scripts/powerprofile.sh display",
+//        "on-click": "~/.config/waybar/scripts/powerprofile.sh toggle",
+//        "interval": 5,
+//        "tooltip": true,
+//        "exec-tooltip": "~/.config/waybar/scripts/powerprofile.sh tooltip",
+//        "tooltip-format": "Power Profile: {} \nClick to cycle: Efficient → Normal → Overclocked"
+//    },
+
+    "group/workspaces":{
+        "orientation": "horizontal",
+        "modules":[
+//            "custom/openbracket",
+            "hyprland/workspaces",
+            "custom/closebracket"
+        ]
+    },
+    "hyprland/workspaces": {
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "enable-bar-scroll": true,
+        "disable-scroll-wraparound": true,
+        "active-only": false,
+        "format": "{icon}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "default": ""
+        }
+    },
+
+    "mpris": {
+        "format": "[ {status_icon} | {dynamic} ]",
+        "interval": 1,
+        "dynamic-len": 50,
+        "status-icons": {
+            "playing": "▶",
+            "paused": "⏸",
+            "stopped": ""
+        },
+        "dynamic-order": ["artist", "title"]
+    },
+
+    "group/windows": {
+        "orientation":"horizontal",
+        "modules":[
+            "hyprland/window"
+        ]
+    },
+    "hyprland/window": {
+        "format": "{title}", 
+        "max-length": 40,
+        "min-length": 20,
+        "all-outputs": true
+    },
+    
+      "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "  Sessiz",
+    "format-icons": {
+      "headphone": "",
+      "default": [" ", " ", " "]
+    },
+    "on-click": "pamixer -t",
+    "on-click-right": "pavucontrol"
+
+    },
+
+    "group/cpuram": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/openbracket",
+            "cpu",
+            "custom/split",
+            "memory",
+            "custom/closebracket"
+        ]
+    },
+    "cpu": {
+        "format": "CPU: {usage}%",
+        "tooltip": false,
+        "interval": 1,
+        "on-click": "kitty -e btop"
+    },
+    "memory":{
+        "format": "RAM: {}%",
+        "tooltip": false,
+        "interval": 1,
+        "on-click": "kitty -e btop"
+    },
+
+
+
+    "group/system": {
+        "orientation": "horizontal",
+        "modules": [
+            "clock",
+            "custom/split",
+            "custom/network",
+            "custom/swaync",
+            "custom/closebracket",
+            "custom/cava"
+        ]
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "onclick" : "kalender"
+    },
+
+    
+//    "idle_inhibitor": {
+//        "format": "{icon}",
+//        "format-icons": {
+//            "activated": "",
+//            "deactivated": ""
+//        }
+//    },
+//    "custom/swaync": {
+//        "format": "",
+//        "exec": "swaync-client -swb",
+//        "on-click": "swaync-client --toggle-panel",
+//        "interval": 0
+//    },
+
+    "custom/network": {
+        "exec": "~/.config/waybar/scripts/net_speed.sh",
+        "interval": 2,
+        "tooltip": false,
+        "format": "{}"
+    },
+
+    "group/clock": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/openbracket",
+            "clock",
+            "custom/closebracket"
+        ]
+    },
+    "custom/cava": {
+        "exec": "~/.config/waybar/scripts/cava_wrapper.sh",
+        "format": "{}",
+        "restart-interval": 1,
+        "max-length": 50,
+        "on-click": "pkill cava"
+    },
+    "tray": {
+        "icon-size": 14,
+        "spacing": 10
+    },
+
+}]
+
